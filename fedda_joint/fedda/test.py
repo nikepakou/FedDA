@@ -1,6 +1,5 @@
 import torch
 import numpy as np
-from tqdm import tqdm
 from datetime import datetime
 
 def calculate_dice_per_sample(pred, target, num_classes, ignore_index=255):

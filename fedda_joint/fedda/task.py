@@ -6,14 +6,8 @@ from datetime import datetime
 
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 import torch.optim as optim
-from flwr_datasets import FederatedDataset
-from flwr_datasets.partitioner import IidPartitioner
-from torch.utils.data import DataLoader
-from torchvision.transforms import Compose, Normalize, ToTensor
 import numpy as np
-from tqdm import tqdm
 from .test import calculate_dice_per_sample
 
 
@@ -46,7 +40,7 @@ def train(net, trainloader, epochs, device):
     
     for _ in range(epochs):
         for batch_idx, (images, labels) in enumerate(trainloader):
-            images, labels = images.to(device), labels.to(device)
+            images, labels = images.to(device), labels.to(device).long()
             batch = images.shape[0]
             true = torch.ones(batch).to(device)
             false = torch.zeros(batch).to(device)

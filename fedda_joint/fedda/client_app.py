@@ -6,9 +6,9 @@ import numpy as np
 
 from flwr.client import ClientApp, NumPyClient
 from flwr.common import Array, ArrayRecord, Context, NDArrays
-from fedda.dataset_ import load_data, load_data_3, load_data_cs_2, load_data_cs_4
+from fedda.dataset_ import load_data_fed_chaos
 from fedda.Segformer import Segformer
-from fedda.task import train, test, save_model_by_dice, train_
+from fedda.task import train, test, save_model_by_dice
 
 
 # Define Flower Client and client_fn
@@ -79,7 +79,6 @@ class FlowerClient(NumPyClient):
             self.net,
             self.trainloader,
             self.local_epochs,
-            0.01,
             self.device,
         )
         return (
@@ -100,7 +99,7 @@ def client_fn(context: Context):
     net = Segformer(num_classes=5)
     partition_id = context.node_config["partition-id"]
     #num_partitions = context.node_config["num-partitions"]
-    trainloader, valloader = load_data_cs_2()
+    trainloader, valloader = load_data_fed_chaos()
     trainloader = trainloader[(int(partition_id))]
     local_epochs = context.run_config["local-epochs"]
     client_state = context.state

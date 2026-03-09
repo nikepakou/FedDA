@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+fedda_cyclic/fedda/__pycache__
+fedda_joint/fedda/__pycache__
+
+# Virtual environments
+venv/
+env/
+ENV/
+.conda/
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+models_*/
+*.pth
+*.pt
+*.onnx
+data/
+*.log
+
+# Flower/Ray
+.ray/
+.flwr/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# data
+data

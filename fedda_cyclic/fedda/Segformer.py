@@ -4,10 +4,6 @@ from mmseg.models.segmentors import EncoderDecoder
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import DataLoader, Dataset, ConcatDataset
-from fedda.dataset import SegmentationDataset, AutoSegmentationDataset, load_data
-from fedda.test import calculate_dice_per_sample, evaluate_and_print_dice
-import torch.optim as optim
 
 
 class Discriminator(nn.Module):

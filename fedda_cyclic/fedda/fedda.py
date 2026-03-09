@@ -8,7 +8,7 @@ from flwr.common import (
     ndarrays_to_parameters,
     parameters_to_ndarrays,
 )
-from .aggregate import aggregate, aggregate_inplace, weighted_loss_avg, aggregate_inplace_without_last
+from .aggregate import aggregate, aggregate_inplace
 
 
 class FedDA(FedAvg):

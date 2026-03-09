@@ -36,14 +36,24 @@ def train(net, trainloader, epochs, device, target_feature):
     
     for _ in range(epochs):
         for batch_idx, (images, labels) in enumerate(trainloader):
-            images, labels = images.to(device), labels.to(device)
+            images, labels = images.to(device), labels.to(device).long()
             batch = images.shape[0]
             true = torch.ones(batch).to(device)
             false = torch.zeros(batch).to(device)
 
-            random_indices = np.random.choice(target.shape[0], batch, replace=False)
-            random_indices = torch.tensor(random_indices)
+            # 确保采样数量不超过目标特征总数
+            num_samples = min(batch, target.shape[0])
+            random_indices = np.random.choice(target.shape[0], num_samples, replace=False)
+            random_indices = torch.tensor(random_indices).to(device)
             other_feature = target[random_indices]
+            
+            # 如果采样数量小于 batch，需要重复填充
+            if num_samples < batch:
+                # 重复采样以匹配 batch 大小
+                remaining = batch - num_samples
+                additional_indices = np.random.choice(target.shape[0], remaining, replace=True)
+                additional_indices = torch.tensor(additional_indices).to(device)
+                other_feature = torch.cat([other_feature, target[additional_indices]], dim=0)
             
             true_prob, false_prob, seg_logits, feature = net(images, other_feature)
 

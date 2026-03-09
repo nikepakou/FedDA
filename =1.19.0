@@ -1,0 +1,15 @@
+Defaulting to user installation because normal site-packages is not writeable
+Collecting flwr-datasets==0.3.0 (from flwr-datasets[vision]==0.3.0)
+  Using cached flwr_datasets-0.3.0-py3-none-any.whl.metadata (6.9 kB)
+Collecting torch==2.5.1
+  Using cached torch-2.5.1-cp312-cp312-win_amd64.whl.metadata (28 kB)
+Collecting torchvision==0.20.1
+  Using cached torchvision-0.20.1-cp312-cp312-win_amd64.whl.metadata (6.2 kB)
+Collecting flwr[simulation]
+  Using cached flwr-1.26.1-py3-none-any.whl.metadata (14 kB)
+Collecting datasets<2.20.0,>=2.14.6 (from flwr-datasets==0.3.0->flwr-datasets[vision]==0.3.0)
+  Using cached datasets-2.19.2-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: matplotlib<4.0.0,>=3.7.5 in c:\programdata\miniconda3\lib\site-packages (from flwr-datasets==0.3.0->flwr-datasets[vision]==0.3.0) (3.10.7)
+Collecting numpy<2.0.0,>=1.21.0 (from flwr-datasets==0.3.0->flwr-datasets[vision]==0.3.0)
+  Using cached numpy-1.26.4-cp312-cp312-win_amd64.whl.metadata (61 kB)
+Collecting pyarrow==16.1.0 (from flwr-datasets==0.3.0->flwr-datasets[vision]==0.3.0)
