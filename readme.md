@@ -67,8 +67,19 @@
 - **Python**：确保系统已安装 Python，本项目兼容 Python 3.8 及以上版本
 - **依赖项**：本项目依赖多个库，包括 PyTorch、MMsegmentation 和 Flower。确保已安装这些库。可以使用 pip 安装：
 
+Windows gitbash 安装依赖项
+
 ```bash
-pip install torch torchvision mmsegmentation flower
+conda create -n fedda python=3.9
+conda activate fedda
+pip install "numpy<2"
+pip install "opencv-python==4.8.1.78"
+pip install torch==2.0.0 torchvision==0.15.0 --index-url https://download.pytorch.org/whl/cpu
+pip install setuptools==69.5.1
+pip install mmcv-full==1.7.2 -f https://download.openmmlab.com/mmcv/dist/cpu/torch2.0/index.html
+pip install mmsegmentation==0.30.0
+pip install flwr==1.23.0
+pip install "flwr[simulation]"
 ```
 
 ### 项目结构
